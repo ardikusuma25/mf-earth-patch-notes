@@ -17,7 +17,12 @@ NOTE = (
 )
 
 
+LIMIT = 180  # the contest's character cap for the patch-note line
+
+
 def main() -> None:
+    if len(NOTE) > LIMIT:
+        raise SystemExit(f"note is {len(NOTE)} chars, limit is {LIMIT}")
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(NOTE + "\n", encoding="utf-8")
